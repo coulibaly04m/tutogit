@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISI Dakar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --vert:    #00703C;
+      --or:      #F0A500;
+      --sable:   #F7F2E8;
+      --encre:   #0F1A0F;
+      --gris:    #4A5240;
+      --blanc:   #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--sable);
+      color: var(--encre);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: var(--encre);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--or);
+      letter-spacing: .04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--sable);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--or); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--encre);
+      padding-top: 72px;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 3rem 5rem 5rem;
+    }
+
+    .hero-eyebrow {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--blanc);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title span { color: var(--or); }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #a8b09a;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: .85rem 2rem;
+      border-radius: 2px;
+      font-weight: 700;
+      font-size: .9rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+
+    .btn-primary { background: var(--or); color: var(--encre); }
+    .btn-primary:hover { background: #ffc024; }
+
+    .btn-outline {
+      border: 2px solid var(--vert);
+      color: var(--vert);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover { background: var(--vert); color: var(--blanc); }
+
+    /* Hero right – decorative panel */
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      background: var(--vert);
+    }
+
+    .hero-panel::before {
+      content: 'ISI';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Playfair Display', serif;
+      font-size: 22vw;
+      font-weight: 900;
+      color: rgba(255,255,255,.06);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .hero-stat-grid {
+      position: absolute;
+      bottom: 3rem;
+      left: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .hero-stat {
+      background: rgba(0,0,0,.28);
+      backdrop-filter: blur(6px);
+      padding: 1.2rem 1.4rem;
+      border-left: 3px solid var(--or);
+    }
+
+    .hero-stat-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--blanc);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #c5d4b8;
+      margin-top: .3rem;
+    }
+
+    /* ── SECTION COMMUNE ── */
+    section { padding: 6rem 5rem; }
+
+    .section-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--vert);
+      margin-bottom: .75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-body {
+      color: var(--gris);
+      max-width: 560px;
+      font-size: 1rem;
+    }
+
+    /* ── FORMATIONS ── */
+    .formations { background: var(--blanc); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .card {
+      border: 1px solid #ddd8cc;
+      padding: 2rem;
+      background: var(--sable);
+      position: relative;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,.1);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--vert);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: .6rem;
+    }
+
+    .card p { font-size: .88rem; color: var(--gris); }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: .25rem .75rem;
+      background: var(--or);
+      color: var(--encre);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    /* ── À PROPOS ── */
+    .apropos {
+      background: var(--encre);
+      color: var(--blanc);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .apropos .section-title { color: var(--blanc); }
+    .apropos .section-body { color: #a8b09a; max-width: 100%; }
+
+    .apropos-values {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .value-item {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+
+    .value-dot {
+      width: 10px;
+      height: 10px;
+      min-width: 10px;
+      background: var(--or);
+      margin-top: .45rem;
+    }
+
+    .value-item h4 { font-size: 1rem; font-weight: 600; color: var(--blanc); margin-bottom: .3rem; }
+    .value-item p  { font-size: .875rem; color: #a8b09a; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--sable); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      margin-top: 3rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      margin-bottom: 1.75rem;
+    }
+
+    .info-icon {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      background: var(--vert);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-icon svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+
+    .info-item h4 { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); margin-bottom: .3rem; }
+    .info-item p  { font-size: .95rem; }
+
+    .map-placeholder {
+      background: #ddd8cc;
+      height: 100%;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      color: var(--gris);
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(0,112,60,.06) 10px,
+        rgba(0,112,60,.06) 20px
+      );
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--encre);
+      color: #a8b09a;
+      padding: 2rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .8rem;
+    }
+
+    footer strong { color: var(--or); font-family: 'Playfair Display', serif; font-size: 1rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-panel { display: none; }
+      .hero-text { padding: 5rem 2rem 3rem; }
+      section { padding: 4rem 2rem; }
+      .cards { grid-template-columns: 1fr; }
+      .apropos { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ISI Dakar</div>
+  <ul class="nav-links">
+    <li><a href="#formations">Formations</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Institut Supérieur d'Informatique — Dakar</p>
+    <h1 class="hero-title">Former les <span>talents</span> du numérique africain</h1>
+    <p class="hero-sub">
+      Depuis plus de 25 ans, ISI accompagne étudiants et professionnels vers l'excellence technologique au cœur de Dakar.
+    </p>
+    <div>
+      <a href="#formations" class="btn btn-primary">Nos formations</a>
+      <a href="#contact"    class="btn btn-outline">Nous contacter</a>
+    </div>
+  </div>
+
+  <div class="hero-panel">
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <div class="hero-stat-num">+5 000</div>
+        <div class="hero-stat-label">Diplômés</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">25 ans</div>
+        <div class="hero-stat-label">D'expérience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">30+</div>
+        <div class="hero-stat-label">Formations</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">95 %</div>
+        <div class="hero-stat-label">Insertion</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- FORMATIONS -->
+<section class="formations" id="formations">
+  <p class="section-label">Programmes</p>
+  <h2 class="section-title">Des formations pour chaque ambition</h2>
+  <p class="section-body">Du BTS au Master, en présentiel ou en ligne, découvrez des cursus conçus avec les acteurs du secteur.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12l3 3 5-5"/></svg>
+      </div>
+      <h3>BTS Informatique</h3>
+      <p>Deux ans pour maîtriser les fondamentaux du développement logiciel, des réseaux et des bases de données.</p>
+      <span class="card-tag">Bac+2</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </div>
+      <h3>Licence Génie Logiciel</h3>
+      <p>Architecture logicielle, méthodes agiles et développement full-stack pour construire des applications robustes.</p>
+      <span class="card-tag">Bac+3</span>
+    </div>
+
